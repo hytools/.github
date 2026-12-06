@@ -1,0 +1,16 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "hytools",
+  "description": "Claude Code plugins shared by the HyTools repositories",
+  "owner": {
+    "name": "HyTools"
+  },
+  "plugins": [
+    {
+      "name": "hytools",
+      "description": "The HyTools workflow: grill a change, write its RFC, cut it into GitHub issues, build them test-first and review them",
+      "source": "./plugins/hytools",
+      "category": "development"
+    }
+  ]
+}
