@@ -1,0 +1,32 @@
+name: Feature
+description: A new capability or an improvement.
+type: Feature
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: The problem
+      description: What you're trying to do, and what's in the way.
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: What you'd like
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives
+      description: Other ways around it, and why they fall short.
+  - type: checkboxes
+    id: scope
+    attributes:
+      label: Scope
+      options:
+        - label: >-
+            This isn't a substantial change as
+            [RFC 001](https://github.com/Hytools/rfcs/blob/main/rfcs/001-rfc-process.md)
+            defines it; one that is starts as an RFC instead.
+          required: true

@@ -1,0 +1,21 @@
+name: Checks
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+# A new push to a pull request cancels its run still in progress; runs on main
+# all finish
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  nix-flake-check:
+    # This repository's own copy: changes to the reusable workflow are tested
+    # in the pull request that makes them
+    uses: ./.github/workflows/nix-flake-check.yml
+    permissions:
+      contents: read
+      actions: write

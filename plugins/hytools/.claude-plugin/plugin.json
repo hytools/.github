@@ -1,0 +1,9 @@
+{
+  "name": "hytools",
+  "version": "0.2.0",
+  "description": "The HyTools workflow: grill a change, write its RFC, cut it into GitHub issues, build them test-first and review them",
+  "author": {
+    "name": "HyTools"
+  },
+  "repository": "https://github.com/Hytools/.github"
+}

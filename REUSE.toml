@@ -1,0 +1,46 @@
+version = 1
+
+# Every file's copyright and license is declared here, never in a header in the
+# file itself: this file is the one place to look. The first annotation covers
+# everything written for HyTools; each one after it is third-party material,
+# and the last annotation matching a file wins.
+
+[[annotations]]
+path = "**"
+SPDX-FileCopyrightText = "2026 HyTools contributors"
+SPDX-License-Identifier = "BSD-3-Clause"
+
+# Adapted from https://github.com/mattpocock/skills
+[[annotations]]
+path = [
+  "plugins/hytools/skills/grill-with-docs/**",
+  "plugins/hytools/skills/implement/**",
+  "plugins/hytools/skills/ticket-review/**",
+  "plugins/hytools/skills/to-tickets/**",
+]
+SPDX-FileCopyrightText = [
+  "2026 Matt Pocock",
+  "2026 HyTools contributors",
+]
+SPDX-License-Identifier = "MIT"
+
+# Adapted from https://github.com/mattpocock/skills and
+# https://github.com/addyosmani/agent-skills
+[[annotations]]
+path = "plugins/hytools/skills/tdd/**"
+SPDX-FileCopyrightText = [
+  "2026 Matt Pocock",
+  "2025 Addy Osmani",
+  "2026 HyTools contributors",
+]
+SPDX-License-Identifier = "MIT"
+
+# Adapted from the Contributor Covenant 3.0,
+# https://www.contributor-covenant.org/version/3/0/
+[[annotations]]
+path = "CODE_OF_CONDUCT.md"
+SPDX-FileCopyrightText = [
+  "2025 Organization for Ethical Source",
+  "2026 HyTools contributors",
+]
+SPDX-License-Identifier = "CC-BY-SA-4.0"

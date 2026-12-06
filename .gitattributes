@@ -1,0 +1,13 @@
+* text=auto eol=lf
+
+flake.lock linguist-generated
+
+# GitHub's language bar leaves out documentation (READMEs, docs/), vendored
+# code (.github/, so CI workflows), prose (Markdown) and data (JSON, YAML):
+# count them all
+* linguist-documentation=false
+.github/** linguist-vendored=false
+*.md linguist-detectable
+*.json linguist-detectable
+*.yml linguist-detectable
+*.toml linguist-detectable

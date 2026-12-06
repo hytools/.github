@@ -1,0 +1,14 @@
+# Every issue starts from a form; `gh issue create` (as the hytools plugin
+# uses) still writes its own body
+blank_issues_enabled: false
+contact_links:
+  - name: Propose a substantial change
+    url: https://github.com/Hytools/rfcs
+    about: >-
+      A new tool, data ownership, a breaking API change, authentication, stored
+      personal data or a feature across tools starts as an RFC (see RFC 001).
+  - name: Report a vulnerability
+    url: https://github.com/Hytools/.github/blob/main/SECURITY.md
+    about: >-
+      Privately, never in an issue: through this repository's Security tab,
+      as SECURITY.md describes.

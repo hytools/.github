@@ -1,0 +1,30 @@
+version: 2
+updates:
+  # Moves flake.lock within the branches flake.nix names; a new NixOS release
+  # (nixos-26.11 → nixos-27.05) is still a manual edit of flake.nix.
+  - package-ecosystem: nix
+    directory: /
+    schedule:
+      interval: weekly
+    # One PR for all inputs, so that nixpkgs and what follows it move together
+    groups:
+      flake-inputs:
+        patterns:
+          - "*"
+    # Conventional Commits, as convco checks: build(deps): ...
+    commit-message:
+      prefix: build
+      include: scope
+
+  # The actions the workflows use, pinned to their major version
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    groups:
+      actions:
+        patterns:
+          - "*"
+    commit-message:
+      prefix: ci
+      include: scope
