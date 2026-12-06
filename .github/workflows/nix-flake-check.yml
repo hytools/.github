@@ -1,0 +1,62 @@
+name: Nix flake check
+
+# The checks of a HyTools repository, for its own workflow to call:
+#
+#   jobs:
+#     nix-flake-check:
+#       uses: Hytools/.github/.github/workflows/nix-flake-check.yml@main
+#       permissions:
+#         contents: read
+#         actions: write
+#
+# `nix flake check` on every system: the pre-commit hooks over every file. On a
+# pull request, also over its commits only: the hooks that compare revisions
+# (the plugin version), and Conventional Commits, which no hook sees in CI.
+
+on:
+  workflow_call:
+
+jobs:
+  nix-flake-check:
+    name: Nix flake check
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      # The cache action deletes the caches it replaces
+      actions: write
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          # The whole history, for the pull request's commit range
+          fetch-depth: 0
+
+      - uses: cachix/install-nix-action@v32
+
+      # The Nix store in the GitHub Actions cache, keyed on the flake: a
+      # changed flake.lock restores the closest older cache, then saves its own
+      - uses: nix-community/cache-nix-action@v7
+        with:
+          primary-key: nix-${{ runner.os }}-${{ hashFiles('**/*.nix', '**/flake.lock') }}
+          restore-prefixes-first-match: nix-${{ runner.os }}-
+          gc-max-store-size-linux: 2G
+          purge: true
+          purge-prefixes: nix-${{ runner.os }}-
+          purge-created: 0
+          purge-primary-key: never
+
+      - name: Flake checks, on every system
+        run: nix flake check --all-systems --print-build-logs
+
+      - name: Hooks over the pull request's commits
+        if: github.event_name == 'pull_request'
+        env:
+          BASE: ${{ github.event.pull_request.base.sha }}
+          HEAD: ${{ github.event.pull_request.head.sha }}
+        run: nix develop --command prek run --from-ref "$BASE" --to-ref "$HEAD"
+
+      - name: Conventional Commits in the pull request
+        if: github.event_name == 'pull_request'
+        env:
+          BASE: ${{ github.event.pull_request.base.sha }}
+          HEAD: ${{ github.event.pull_request.head.sha }}
+        run: nix develop --command convco check "$BASE..$HEAD"
