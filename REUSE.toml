@@ -1,0 +1,11 @@
+version = 1
+
+# Every file's copyright and license is declared here, never in a header in the
+# file itself: this file is the one place to look. The first annotation covers
+# everything written for HyTools; each one after it is third-party material,
+# and the last annotation matching a file wins.
+
+[[annotations]]
+path = "**"
+SPDX-FileCopyrightText = "2026 HyTools contributors"
+SPDX-License-Identifier = "BSD-3-Clause"
