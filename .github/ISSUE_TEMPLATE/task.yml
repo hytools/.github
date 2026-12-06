@@ -1,0 +1,36 @@
+# The same sections as the issues the hytools plugin's to-tickets skill writes
+name: Task
+description: A slice of work cut from an accepted RFC or a decided issue.
+type: Task
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What to build
+      description: >-
+        The end-to-end behaviour this makes work, from the user's perspective.
+    validations:
+      required: true
+  - type: input
+    id: rfc
+    attributes:
+      label: RFC
+      description: >-
+        The RFC it implements, the user stories and the Detailed design
+        sections it covers.
+  - type: input
+    id: blocked-by
+    attributes:
+      label: Blocked by
+      placeholder: "#12, #13, or None"
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Acceptance criteria
+      value: |
+        - [ ] Given ..., when ..., then ...
+        - [ ] Tests at the agreed seams pass; the checks are green
+    validations:
+      required: true

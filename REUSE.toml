@@ -34,3 +34,13 @@ SPDX-FileCopyrightText = [
   "2026 HyTools contributors",
 ]
 SPDX-License-Identifier = "MIT"
+
+# Adapted from the Contributor Covenant 3.0,
+# https://www.contributor-covenant.org/version/3/0/
+[[annotations]]
+path = "CODE_OF_CONDUCT.md"
+SPDX-FileCopyrightText = [
+  "2025 Organization for Ethical Source",
+  "2026 HyTools contributors",
+]
+SPDX-License-Identifier = "CC-BY-SA-4.0"
